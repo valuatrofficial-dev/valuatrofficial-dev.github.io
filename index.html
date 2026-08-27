@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ValuatR — Financial Readiness for Founders Raising Capital</title>
+<meta name="description" content="ValuatR builds the financial modelling, cash-flow, funding, and valuation analysis behind a founder's fundraise — to a standard their own advisor is willing to review and sign off on before it goes to an investor.">
+<link rel="icon" href="assets/favicon-src.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#081B3A;
+    --navy-light:#122a52;
+    --gold:#AD8A46;
+    --gold-light:#c9a968;
+    --ink:#1c2430;
+    --muted:#5a6472;
+    --paper:#ffffff;
+    --paper-alt:#f4f6f9;
+    --line:#e3e7ee;
+    --maxw:1080px;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    font-family:'Inter',-apple-system,'Segoe UI','Calibri',sans-serif;
+    color:var(--ink);
+    background:var(--paper);
+    line-height:1.6;
+  }
+  h1,h2,h3{
+    font-family:'Lora','Cambria',Georgia,serif;
+    font-weight:600;
+    color:var(--navy);
+    margin:0 0 .5em;
+  }
+  .container{max-width:var(--maxw);margin:0 auto;padding:0 24px;}
+  a{color:inherit;}
+  .eyebrow{
+    text-transform:uppercase;
+    letter-spacing:.12em;
+    font-size:.78rem;
+    font-weight:600;
+    color:var(--gold);
+    margin-bottom:.75em;
+    display:block;
+  }
+
+  /* NAV */
+  nav{
+    position:sticky;top:0;z-index:50;
+    background:rgba(8,27,58,.96);
+    backdrop-filter:blur(6px);
+  }
+  nav .container{
+    display:flex;align-items:center;justify-content:space-between;
+    padding-top:14px;padding-bottom:14px;
+  }
+  .brand{display:flex;align-items:center;gap:10px;text-decoration:none;}
+  .brand img{height:30px;width:auto;display:block;}
+  .brand span{color:#fff;font-family:'Lora',serif;font-weight:600;font-size:1.15rem;letter-spacing:.02em;}
+  .navlinks{display:flex;gap:28px;list-style:none;margin:0;padding:0;}
+  .navlinks a{color:#cfd7e6;text-decoration:none;font-size:.92rem;font-weight:500;transition:color .15s;}
+  .navlinks a:hover{color:#fff;}
+  .navcta{
+    background:var(--gold);color:var(--navy)!important;
+    padding:9px 18px;border-radius:4px;font-weight:600;font-size:.88rem;
+    text-decoration:none;white-space:nowrap;
+  }
+  .navtoggle{display:none;}
+
+  /* HERO */
+  header.hero{
+    background:linear-gradient(155deg,var(--navy) 0%,var(--navy-light) 100%);
+    color:#fff;padding:96px 0 100px;
+  }
+  header.hero .container{max-width:820px;text-align:center;}
+  header.hero h1{
+    color:#fff;font-size:2.6rem;line-height:1.2;margin-bottom:.4em;
+  }
+  header.hero .lede{
+    font-size:1.15rem;color:#c7d0e0;max-width:640px;margin:0 auto 2em;
+  }
+  .hero-ctas{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;}
+  .btn{
+    display:inline-block;padding:13px 28px;border-radius:4px;
+    font-weight:600;font-size:.95rem;text-decoration:none;
+    transition:transform .15s, box-shadow .15s;
+  }
+  .btn-primary{background:var(--gold);color:var(--navy);}
+  .btn-primary:hover{transform:translateY(-1px);box-shadow:0 6px 18px rgba(173,138,70,.35);}
+  .btn-ghost{border:1px solid rgba(255,255,255,.35);color:#fff;}
+  .btn-ghost:hover{border-color:#fff;}
+
+  /* SECTIONS */
+  section{padding:88px 0;}
+  section.alt{background:var(--paper-alt);}
+  .section-head{max-width:660px;margin:0 auto 3em;text-align:center;}
+  .section-head h2{font-size:1.9rem;}
+  .section-head p{color:var(--muted);font-size:1.05rem;}
+
+  /* PROBLEM / WHO WE SERVE — two-up */
+  .twoup{display:grid;grid-template-columns:1fr 1fr;gap:40px;}
+  .card{
+    background:var(--paper);border:1px solid var(--line);border-radius:10px;
+    padding:32px;
+  }
+  section.alt .card{background:#fff;}
+  .card h3{font-size:1.2rem;margin-bottom:.6em;}
+  .card p{color:var(--muted);margin:0;}
+
+  /* WHAT WE DO */
+  .services{display:grid;grid-template-columns:repeat(2,1fr);gap:24px;}
+  .service{
+    border:1px solid var(--line);border-radius:10px;padding:26px 28px;
+    background:#fff;
+  }
+  .service .num{
+    font-family:'Lora',serif;color:var(--gold);font-weight:600;font-size:.85rem;
+    display:block;margin-bottom:.5em;
+  }
+  .service h3{font-size:1.08rem;margin-bottom:.4em;}
+  .service p{color:var(--muted);margin:0;font-size:.95rem;}
+
+  /* HOW IT WORKS */
+  .steps{
+    display:grid;grid-template-columns:repeat(5,1fr);gap:18px;
+    counter-reset:step;
+  }
+  .step{text-align:left;position:relative;padding-top:8px;}
+  .step .stepnum{
+    width:34px;height:34px;border-radius:50%;
+    background:var(--navy);color:var(--gold-light);
+    display:flex;align-items:center;justify-content:center;
+    font-family:'Lora',serif;font-weight:600;font-size:.95rem;
+    margin-bottom:16px;
+  }
+  .step h3{font-size:1rem;margin-bottom:.35em;}
+  .step p{color:var(--muted);font-size:.88rem;margin:0;}
+  .step.highlight .stepnum{background:var(--gold);color:var(--navy);}
+  .step.highlight h3{color:var(--gold-light);}
+  .steps-wrap{background:var(--navy);border-radius:14px;padding:48px 40px;}
+  .steps-wrap .step h3, .steps-wrap .step p{color:#dfe4ee;}
+  .steps-wrap .step.highlight h3{color:var(--gold-light);}
+  .steps-wrap .step p{color:#a9b4c8;}
+  .outcome-line{
+    text-align:center;margin-top:44px;padding-top:36px;border-top:1px solid rgba(255,255,255,.12);
+    color:#fff;font-family:'Lora',serif;font-size:1.15rem;font-style:italic;
+  }
+  .outcome-line span{color:var(--gold-light);}
+
+  /* STAGE / HONESTY */
+  .stage-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:2em;}
+  .stage-item{
+    background:#fff;border:1px solid var(--line);border-left:3px solid var(--gold);
+    border-radius:6px;padding:22px 24px;
+  }
+  .stage-item .label{
+    text-transform:uppercase;font-size:.72rem;letter-spacing:.08em;
+    color:var(--gold);font-weight:600;display:block;margin-bottom:.5em;
+  }
+  .stage-item p{margin:0;color:var(--ink);font-size:.95rem;}
+  .stage-note{
+    max-width:700px;margin:2.5em auto 0;text-align:center;color:var(--muted);
+    font-size:.92rem;
+  }
+
+  /* ALTERNATIVES TABLE */
+  table.alts{width:100%;border-collapse:collapse;margin-top:1em;}
+  table.alts th,table.alts td{
+    text-align:left;padding:14px 16px;border-bottom:1px solid var(--line);
+    font-size:.93rem;vertical-align:top;
+  }
+  table.alts th{color:var(--navy);font-family:'Lora',serif;font-weight:600;}
+  table.alts td.alt-name{font-weight:600;white-space:nowrap;}
+  table.alts td{color:var(--muted);}
+
+  /* CONTACT */
+  footer.contact{
+    background:linear-gradient(155deg,var(--navy) 0%,var(--navy-light) 100%);
+    color:#fff;padding:80px 0 40px;text-align:center;
+  }
+  footer.contact h2{color:#fff;font-size:1.9rem;}
+  footer.contact p{color:#c7d0e0;max-width:520px;margin:0 auto 2em;}
+  .foot-bottom{
+    margin-top:60px;padding-top:24px;border-top:1px solid rgba(255,255,255,.12);
+    display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;
+    text-align:left;font-size:.82rem;color:#8b96ac;
+  }
+  .foot-bottom a{color:#c7d0e0;text-decoration:none;}
+  .foot-bottom a:hover{color:#fff;}
+
+  @media (max-width:860px){
+    .navlinks{display:none;}
+    header.hero h1{font-size:2rem;}
+    .twoup,.services,.stage-grid{grid-template-columns:1fr;}
+    .steps{grid-template-columns:1fr 1fr;}
+    table.alts{font-size:.85rem;}
+    .steps-wrap{padding:32px 22px;}
+  }
+  @media (max-width:520px){
+    .steps{grid-template-columns:1fr;}
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="container">
+    <a class="brand" href="#top">
+      <img src="assets/logo.png" alt="ValuatR">
+      <span>ValuatR</span>
+    </a>
+    <ul class="navlinks">
+      <li><a href="#problem">The Problem</a></li>
+      <li><a href="#what-we-do">What We Do</a></li>
+      <li><a href="#how-it-works">How It Works</a></li>
+      <li><a href="#stage">Current Stage</a></li>
+    </ul>
+    <a class="navcta" href="https://www.linkedin.com/company/valuatr/" target="_blank" rel="noopener">Connect on LinkedIn</a>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="container">
+    <span class="eyebrow">Financial Readiness for Founders Raising Capital</span>
+    <h1>Build the financial case behind your fundraise — to a standard your own advisor will sign off on.</h1>
+    <p class="lede">ValuatR builds the financial modelling, cash-flow, funding, and valuation analysis behind a founder's fundraise, so you walk into the investor conversation with a case your accountant, mentor, or advisor already backs.</p>
+    <div class="hero-ctas">
+      <a class="btn btn-primary" href="https://www.linkedin.com/company/valuatr/" target="_blank" rel="noopener">Start a conversation</a>
+      <a class="btn btn-ghost" href="#what-we-do">See what we do</a>
+    </div>
+  </div>
+</header>
+
+<section id="problem">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">Why This Exists</span>
+      <h2>Most founders can explain the business. Fewer can defend the numbers.</h2>
+    </div>
+    <div class="twoup">
+      <div class="card">
+        <h3>The Problem</h3>
+        <p>Founders can usually explain their product, customers, and revenue. Fewer can translate that into a coherent forward-looking financial case: capital need, runway, burn, and a valuation they can defend — especially when the free support they already have (an incubator mentor, an accountant) doesn't go that deep.</p>
+      </div>
+      <div class="card">
+        <h3>Who We Serve</h3>
+        <p>Traction-stage, founder-led businesses with a working product, evidence of commercial activity, and a real, near-term funding requirement — actively raising or preparing to, without an internal CFO or finance function.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="alt" id="what-we-do">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">What We Do</span>
+      <h2>We produce the analysis. Your advisor signs off on it before an investor sees it.</h2>
+    </div>
+    <div class="services">
+      <div class="service">
+        <span class="num">01</span>
+        <h3>Financial Modelling</h3>
+        <p>A forward-looking model built on the business's actual drivers — revenue, costs, hiring, and working capital.</p>
+      </div>
+      <div class="service">
+        <span class="num">02</span>
+        <h3>Cash Flow &amp; Runway</h3>
+        <p>Expected inflows, outflows, burn, runway, and the timing of future funding needs.</p>
+      </div>
+      <div class="service">
+        <span class="num">03</span>
+        <h3>Funding Analysis</h3>
+        <p>How much capital is required, and how it maps to measurable, defensible objectives.</p>
+      </div>
+      <div class="service">
+        <span class="num">04</span>
+        <h3>Valuation Analysis</h3>
+        <p>A reasoned valuation range and its assumptions — delivered as a draft for your advisor to review, not a final figure.</p>
+      </div>
+      <div class="service" style="grid-column:1/-1;">
+        <span class="num">05</span>
+        <h3>Structured Self-Challenge</h3>
+        <p>Pressure-testing your own assumptions and surfacing the questions an investor will ask — before you're in the room.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="how-it-works">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">How It Works</span>
+      <h2>Five steps, ending with a case your advisor already backs.</h2>
+    </div>
+    <div class="steps-wrap">
+      <div class="steps">
+        <div class="step">
+          <span class="stepnum">01</span>
+          <h3>Understand</h3>
+          <p>The business, its economics, objectives, and funding requirement.</p>
+        </div>
+        <div class="step">
+          <span class="stepnum">02</span>
+          <h3>Model</h3>
+          <p>Build the financial model, cash-flow forecast, and scenarios.</p>
+        </div>
+        <div class="step">
+          <span class="stepnum">03</span>
+          <h3>Challenge</h3>
+          <p>Stress-test assumptions, funding requirement, and valuation.</p>
+        </div>
+        <div class="step highlight">
+          <span class="stepnum">04</span>
+          <h3>Advisor Review</h3>
+          <p>Your accountant, mentor, or advisor reviews and signs off — the new step that closes the credibility gap.</p>
+        </div>
+        <div class="step">
+          <span class="stepnum">05</span>
+          <h3>Prepare</h3>
+          <p>You walk into the investor conversation with a case your advisor already backs.</p>
+        </div>
+      </div>
+      <p class="outcome-line">From "I have a good business" → to <span>"I can defend the numbers behind it — and so can my advisor."</span></p>
+    </div>
+  </div>
+</section>
+
+<section class="alt">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">How We're Different</span>
+      <h2>The most likely real alternative is free — we're built to be tested against it, not assumed better.</h2>
+    </div>
+    <table class="alts">
+      <tr><th>Alternative</th><th>Where it typically falls short for this stage</th></tr>
+      <tr><td class="alt-name">Founder + Excel</td><td>No independent challenge; time-intensive; no structured funding or valuation framework.</td></tr>
+      <tr><td class="alt-name">Founder + AI tools</td><td>Can help build a model, but no judgment, interrogation, or founder-specific context.</td></tr>
+      <tr><td class="alt-name">Accountant</td><td>Historically focused; not typically structured around forward-looking investor readiness.</td></tr>
+      <tr><td class="alt-name">Free incubator / CFO-in-residence</td><td>Often free and already trusted — the most likely real competitor, and one we're testing directly rather than assuming weaker.</td></tr>
+      <tr><td class="alt-name">Fractional CFO / advisory firm</td><td>Cost and engagement structure often out of reach at this stage.</td></tr>
+      <tr><td class="alt-name">Doing nothing</td><td>Founder enters funding conversations without a defensible financial case.</td></tr>
+    </table>
+  </div>
+</section>
+
+<section id="stage">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">Where We Are, Honestly</span>
+      <h2>Currently in incubator validation — not yet a finished, priced product.</h2>
+    </div>
+    <div class="stage-grid">
+      <div class="stage-item">
+        <span class="label">Current Stage</span>
+        <p>University incubator / early validation, Heriot-Watt University Dubai.</p>
+      </div>
+      <div class="stage-item">
+        <span class="label">Validation Focus</span>
+        <p>15–20 qualified founder conversations, testing real willingness to pay against free alternatives already available to founders.</p>
+      </div>
+      <div class="stage-item">
+        <span class="label">Pricing</span>
+        <p>Not yet fixed — set from founder pricing-discovery conversations. The first 2–3 engagements are delivered as case studies, free or nominal, in exchange for a testimonial.</p>
+      </div>
+    </div>
+    <p class="stage-note">We'd rather tell you where we actually are than oversell where we're not. If you're a traction-stage founder preparing to raise, a conversation costs you nothing and helps validate whether this is worth building further.</p>
+  </div>
+</section>
+
+<footer class="contact" id="contact">
+  <div class="container">
+    <span class="eyebrow" style="color:var(--gold-light);">Get In Touch</span>
+    <h2>Talk to us before your next investor conversation.</h2>
+    <p>Reach us on LinkedIn or by email — that's where current founder conversations and case-study engagements are being coordinated.</p>
+    <div class="hero-ctas" style="margin-top:0;">
+      <a class="btn btn-primary" href="https://www.linkedin.com/company/valuatr/" target="_blank" rel="noopener">Connect on LinkedIn</a>
+      <a class="btn btn-ghost" href="mailto:valuatr.official@gmail.com">valuatr.official@gmail.com</a>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 ValuatR. Financial modelling, forecasting, and business-readiness support — not a bank, investment fund, broker, or regulated investment adviser.</span>
+      <span><a href="https://www.linkedin.com/company/valuatr/" target="_blank" rel="noopener">linkedin.com/company/valuatr</a> &nbsp;·&nbsp; <a href="mailto:valuatr.official@gmail.com">valuatr.official@gmail.com</a></span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
